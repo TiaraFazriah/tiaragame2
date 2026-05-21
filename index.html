@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎀 Pinky Playland - 18 Game Lucu!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --pink-50:#FFF0F3;--pink-100:#FFE0E6;--pink-200:#FFC2D1;--pink-300:#FFA3B8;
+            --pink-400:#FF85A1;--pink-500:#FF6B8A;--pink-600:#E84573;--pink-700:#C9305E;
+            --rose:#FFD6E0;--lavender:#F0E6FF;--peach:#FFEEE6;--mint:#E6FFF5;
+            --cream:#FFF8F0;--gold:#FFD700;--text-dark:#5C2340;--text-med:#8B4060;--text-light:#B06080;
+            --shadow-pk:0 4px 20px rgba(255,107,138,.3);--shadow-sf:0 2px 15px rgba(255,133,161,.2);
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Quicksand',sans-serif;background:var(--pink-50);color:var(--text-dark);overflow-x:hidden;min-height:100vh;}
+
+        .floating-deco{position:fixed;pointer-events:none;z-index:0;animation:floatUp linear infinite;opacity:.35;font-size:20px;}
+        @keyframes floatUp{0%{transform:translateY(100vh) rotate(0);opacity:0}10%{opacity:.35}90%{opacity:.35}100%{transform:translateY(-10vh) rotate(360deg);opacity:0}}
+
+        .sparkle{position:fixed;pointer-events:none;z-index:9999;animation:spF .7s ease-out forwards;font-size:13px;}
+        @keyframes spF{0%{transform:scale(1) translateY(0);opacity:1}100%{transform:scale(0) translateY(-25px);opacity:0}}
+
+        .navbar{background:rgba(255,240,243,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:2px solid var(--pink-200);}
+        .navbar-brand{font-family:'Pacifico',cursive;font-size:26px;color:var(--pink-500);text-shadow:2px 2px 0 var(--pink-200);}
+        .navbar-brand i{margin-right:8px;animation:wiggle 2s ease-in-out infinite;}
+        @keyframes wiggle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+        .nav-score{background:linear-gradient(135deg,var(--pink-400),var(--pink-600));color:#fff;padding:8px 18px;border-radius:50px;font-weight:700;font-size:14px;box-shadow:var(--shadow-pk);display:flex;align-items:center;gap:8px;}
+        .nav-score i{color:var(--gold);}
+
+        .hero{background:linear-gradient(135deg,var(--pink-100),var(--rose),var(--lavender),var(--peach));background-size:400% 400%;animation:gradS 8s ease infinite;padding:50px 20px 40px;text-align:center;position:relative;overflow:hidden;}
+        @keyframes gradS{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+        .hero h1{font-family:'Pacifico',cursive;font-size:clamp(30px,6vw,56px);color:var(--pink-600);text-shadow:3px 3px 0 rgba(255,107,138,.2);margin-bottom:10px;animation:bIn 1s ease-out;}
+        @keyframes bIn{0%{transform:scale(.3);opacity:0}50%{transform:scale(1.05)}70%{transform:scale(.95)}100%{transform:scale(1);opacity:1}}
+        .hero p{font-size:17px;color:var(--text-med);font-weight:500;max-width:550px;margin:0 auto;}
+        .hero-emojis{margin-top:16px;font-size:28px;animation:bounce 2s ease-in-out infinite;}
+        @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+        .hero-badge{display:inline-block;margin-top:14px;background:var(--pink-500);color:#fff;padding:6px 20px;border-radius:50px;font-weight:700;font-size:14px;box-shadow:var(--shadow-pk);}
+
+        .games-section{padding:40px 20px 60px;max-width:1300px;margin:0 auto;}
+        .section-title{font-family:'Pacifico',cursive;font-size:28px;color:var(--pink-500);text-align:center;margin-bottom:30px;}
+
+        .games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;}
+
+        .game-card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:var(--shadow-sf);border:2px solid var(--pink-200);transition:all .3s;position:relative;}
+        .game-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-pk);border-color:var(--pink-300);}
+
+        .game-card-header{padding:20px 20px 12px;display:flex;align-items:center;gap:14px;}
+        .game-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;flex-shrink:0;}
+        .game-icon.c1{background:linear-gradient(135deg,#FF6B8A,#FF85A1);}
+        .game-icon.c2{background:linear-gradient(135deg,#E84573,#FF6B8A);}
+        .game-icon.c3{background:linear-gradient(135deg,#FF85A1,#FFA3B8);}
+        .game-icon.c4{background:linear-gradient(135deg,#C9305E,#E84573);}
+        .game-icon.c5{background:linear-gradient(135deg,#FFA3B8,#FFC2D1);}
+        .game-icon.c6{background:linear-gradient(135deg,#FF6B8A,#C9305E);}
+        .game-icon.c7{background:linear-gradient(135deg,#9C27B0,#E040FB);}
+        .game-icon.c8{background:linear-gradient(135deg,#FF8A65,#FFB74D);}
+        .game-icon.c9{background:linear-gradient(135deg,#4FC3F7,#81D4FA);}
+        .game-icon.c10{background:linear-gradient(135deg,#81C784,#A5D6A7);}
+        .game-icon.c11{background:linear-gradient(135deg,#FFD54F,#FFE082);}
+        .game-icon.c12{background:linear-gradient(135deg,#F06292,#EC407A);}
+        .game-icon.c13{background:linear-gradient(135deg,#7E57C2,#B388FF);}
+        .game-icon.c14{background:linear-gradient(135deg,#26C6DA,#4DD0E1);}
+        .game-icon.c15{background:linear-gradient(135deg,#FF7043,#FF8A65);}
+        .game-icon.c16{background:linear-gradient(135deg,#66BB6A,#9CCC65);}
+        .game-icon.c17{background:linear-gradient(135deg,#AB47BC,#CE93D8);}
+        .game-icon.c18{background:linear-gradient(135deg,#EF5350,#E57373);}
+
+        .game-card-header h3{font-size:16px;font-weight:700;color:var(--text-dark);}
+        .game-card-header p{font-size:12px;color:var(--text-light);margin-top:2px;}
+        .game-card-body{padding:0 20px 20px;}
+
+        .btn-pink{background:linear-gradient(135deg,var(--pink-400),var(--pink-600));color:#fff;border:none;padding:10px 22px;border-radius:50px;font-family:'Quicksand',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .3s;box-shadow:var(--shadow-pk);display:inline-flex;align-items:center;gap:6px;}
+        .btn-pink:hover{transform:scale(1.05);box-shadow:0 6px 25px rgba(255,107,138,.5);}
+        .btn-pink:active{transform:scale(.97);}
+
+        .btn-sm{padding:6px 14px;font-size:12px;border-radius:50px;border:2px solid var(--pink-200);background:#fff;color:var(--pink-600);font-family:'Quicksand',sans-serif;font-weight:600;cursor:pointer;transition:all .3s;}
+        .btn-sm:hover{background:var(--pink-100);border-color:var(--pink-400);}
+        .btn-sm.active{background:var(--pink-400);color:#fff;border-color:var(--pink-400);}
+
+        .result-box{background:linear-gradient(135deg,var(--pink-50),var(--rose));border:2px dashed var(--pink-300);border-radius:14px;padding:16px;margin-top:14px;text-align:center;min-height:70px;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:all .3s;}
+        .result-box.active{border-style:solid;border-color:var(--pink-400);animation:popIn .4s ease-out;}
+        @keyframes popIn{0%{transform:scale(.8);opacity:0}50%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+        .result-emoji{font-size:32px;margin-bottom:6px;}
+        .result-text{font-size:14px;font-weight:600;color:var(--text-dark);line-height:1.5;}
+        .result-sub{font-size:12px;color:var(--text-light);margin-top:4px;}
+
+        .mini-input{width:100%;padding:8px 12px;border:2px solid var(--pink-200);border-radius:10px;font-family:'Quicksand',sans-serif;font-size:13px;font-weight:500;color:var(--text-dark);background:var(--pink-50);outline:none;transition:border-color .3s;margin-bottom:10px;}
+        .mini-input:focus{border-color:var(--pink-400);}
+        .mini-input::placeholder{color:var(--pink-300);}
+
+        .pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+        .pill-btn{padding:5px 12px;border-radius:50px;border:2px solid var(--pink-200);background:#fff;font-family:'Quicksand',sans-serif;font-size:12px;font-weight:600;color:var(--text-med);cursor:pointer;transition:all .3s;}
+        .pill-btn:hover,.pill-btn.active{background:var(--pink-400);color:#fff;border-color:var(--pink-400);}
+
+        .emoji-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px;}
+        .emoji-btn{background:var(--pink-50);border:2px solid var(--pink-200);border-radius:10px;padding:8px 4px;cursor:pointer;text-align:center;transition:all .3s;font-size:20px;}
+        .emoji-btn:hover{background:var(--pink-100);border-color:var(--pink-400);transform:scale(1.1);}
+        .emoji-btn.selected{background:var(--pink-200);border-color:var(--pink-500);}
+
+        .wheel-container{position:relative;width:200px;height:200px;margin:10px auto;}
+        .wheel-canvas{width:200px;height:200px;border-radius:50%;border:3px solid var(--pink-400);box-shadow:var(--shadow-pk);}
+        .wheel-pointer{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:24px;z-index:2;}
+        .wheel-result{text-align:center;margin-top:8px;font-weight:700;font-size:14px;color:var(--pink-600);min-height:20px;}
+
+        .love-inputs{display:flex;gap:8px;align-items:center;margin-bottom:10px;}
+        .love-inputs input{flex:1;padding:8px 10px;border:2px solid var(--pink-200);border-radius:10px;font-family:'Quicksand',sans-serif;font-size:12px;font-weight:500;color:var(--text-dark);background:var(--pink-50);outline:none;}
+        .love-inputs input:focus{border-color:var(--pink-400);}
+        .love-inputs input::placeholder{color:var(--pink-300);}
+        .love-heart{font-size:18px;color:var(--pink-400);flex-shrink:0;}
+        .love-meter{background:var(--pink-100);border-radius:50px;height:22px;overflow:hidden;margin-bottom:8px;}
+        .love-meter-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--pink-300),var(--pink-500),#E84573);transition:width 1.5s ease-out;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:11px;font-weight:700;color:#fff;width:0%;}
+
+        .snack-visual{display:flex;gap:6px;margin-bottom:10px;justify-content:center;}
+        .snack-slot{width:52px;height:52px;background:var(--pink-100);border:2px dashed var(--pink-300);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;transition:all .3s;}
+
+        .outfit-row{display:flex;gap:6px;justify-content:center;margin-bottom:10px;}
+        .outfit-item{width:52px;height:52px;background:var(--pink-50);border:2px solid var(--pink-200);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;transition:all .3s;}
+
+        .toast-container{position:fixed;top:75px;right:16px;z-index:1000;display:flex;flex-direction:column;gap:8px;}
+        .toast{background:#fff;border:2px solid var(--pink-300);border-radius:14px;padding:10px 16px;box-shadow:var(--shadow-pk);font-size:13px;font-weight:600;color:var(--text-dark);display:flex;align-items:center;gap:8px;animation:toastIn .4s ease-out;max-width:260px;}
+        @keyframes toastIn{0%{transform:translateX(110%);opacity:0}100%{transform:translateX(0);opacity:1}}
+        .toast.out{animation:toastOut .3s ease-in forwards;}
+        @keyframes toastOut{to{transform:translateX(110%);opacity:0}}
+
+        .confetti-piece{position:fixed;pointer-events:none;z-index:9998;animation:confF linear forwards;}
+        @keyframes confF{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+        .footer{background:linear-gradient(135deg,var(--pink-200),var(--rose));text-align:center;padding:28px 20px;color:var(--text-med);font-size:14px;font-weight:500;}
+        .footer .hb{display:inline-block;animation:hb 1.2s ease-in-out infinite;color:var(--pink-600);}
+        @keyframes hb{0%,100%{transform:scale(1)}14%{transform:scale(1.3)}28%{transform:scale(1)}42%{transform:scale(1.3)}56%{transform:scale(1)}}
+
+        @media(max-width:768px){
+            .games-grid{grid-template-columns:1fr;}
+            .hero{padding:35px 14px 30px;}
+            .navbar{padding:10px 14px;}
+            .navbar-brand{font-size:20px;}
+            .wheel-container{width:170px;height:170px;}
+            .wheel-canvas{width:170px;height:170px;}
+        }
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="navbar-brand"><i class="fa-solid fa-bow-ribbon"></i> Pinky Playland</div>
+    <div class="nav-score"><i class="fa-solid fa-star"></i><span id="totalScore">0</span> Poin</div>
+</nav>
+
+<section class="hero">
+    <h1>Hai, Cantik!</h1>
+    <p>18 game random lucu & seru buat kamu yang fabulous! Main sepuasnya yuk!</p>
+    <div class="hero-emojis">🎀💖✨🌸🦋💕🌷💗</div>
+    <div class="hero-badge"><i class="fa-solid fa-gamepad"></i> 18 Game Tersedia!</div>
+</section>
+
+<section class="games-section">
+    <h2 class="section-title"><i class="fa-solid fa-sparkles"></i> Pilih Gamemu!</h2>
+    <div class="games-grid" id="gamesGrid"></div>
+</section>
+
+<footer class="footer">
+    Dibuat dengan <span class="hb"><i class="fa-solid fa-heart"></i></span> buat kamu yang cantik luar biasa!
+</footer>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ========== GLOBALS ==========
+let totalScore = 0;
+let isSpinning = false;
+let wheelAngle = 0;
+
+// ========== UTILS ==========
+function addScore(p){totalScore+=p;document.getElementById('totalScore').textContent=totalScore;showToast('⭐',`+${p} Poin! Total: ${totalScore}`);}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+
+function showToast(emoji,msg){
+    const c=document.getElementById('toastContainer'),t=document.createElement('div');
+    t.className='toast';t.innerHTML=`<span style="font-size:18px">${emoji}</span> ${msg}`;
+    c.appendChild(t);setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),300);},2500);
+}
+
+function launchConfetti(){
+    const colors=['#FF6B8A','#FF85A1','#FFA3B8','#FFC2D1','#FFD6E0','#FFD700','#F0E6FF','#A5D6A7'];
+    for(let i=0;i<35;i++){
+        const el=document.createElement('div');el.className='confetti-piece';
+        el.style.left=Math.random()*100+'vw';el.style.top='-10px';
+        const sz=5+Math.random()*7;el.style.width=sz+'px';el.style.height=sz+'px';
+        el.style.background=pick(colors);el.style.borderRadius=Math.random()>.5?'50%':'2px';
+        el.style.animationDuration=(2+Math.random()*3)+'s';el.style.animationDelay=Math.random()*.4+'s';
+        document.body.appendChild(el);setTimeout(()=>el.remove(),5500);
+    }
+}
+
+function resultHTML(id,emoji,text,sub=''){
+    const box=document.getElementById(id);
+    box.className='result-box active';
+    box.innerHTML=`<div class="result-emoji">${emoji}</div><div class="result-text">${text}</div>${sub?`<div class="result-sub">${sub}</div>`:''}`;
+}
+
+// ========== FLOATING DECO ==========
+const decoChars=['🌸','💖','🎀','✨','💕','🦋','🌷','💗','🩰','🌺','🪄','🧁'];
+setInterval(()=>{
+    const el=document.createElement('div');el.className='floating-deco';
+    el.textContent=pick(decoChars);el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(8+Math.random()*12)+'s';el.style.fontSize=(14+Math.random()*16)+'px';
+    document.body.appendChild(el);setTimeout(()=>el.remove(),20000);
+},1800);
+
+// ========== SPARKLE CURSOR ==========
+const spCh=['✨','💖','⭐','🌸','💫','🎀'];let lastSp=0;
+document.addEventListener('mousemove',e=>{const n=Date.now();if(n-lastSp<90)return;lastSp=n;
+    const el=document.createElement('div');el.className='sparkle';el.textContent=pick(spCh);
+    el.style.left=e.clientX+'px';el.style.top=e.clientY+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),700);
+});
+
+// ========== GAME DATA ==========
+
+// 1. Magic Mirror
+const mirrorData=[
+    {e:'🌟',t:'Hari ini kamu bakal dapet kejutan manis!',s:'Jangan lupa senyum terus ya!'},
+    {e:'💰',t:'Rejeki lagi ngampus nih, siap-siap!',s:'Tapi jangan lupa sedekah ya!'},
+    {e:'💕',t:'Seseorang lagi mikirin kamu sekarang!',s:'Siapa yaa? 🤭'},
+    {e:'🌈',t:'Setelah hujan pasti ada pelangi!',s:'Hal baik lagi di depan mata!'},
+    {e:'🏆',t:'Kamu bakal jadi bintang hari ini!',s:'Shine bright, cantik!'},
+    {e:'🎶',t:'Lagu yang lagi kamu dengerin itu tanda bagus!',s:'Keep listening!'},
+    {e:'🧿',t:'Aura kamu lagi bersinar terang!',s:'Semoga terlindungi selalu!'},
+    {e:'🎁',t:'Bakal ada hadiah tak terduga!',s:'Coba cek sekitar kamu!'},
+    {e:'🦋',t:'Transformasi besar lagi datang!',s:'Ulat jadi kupu-kupu!'},
+    {e:'🌸',t:'Masa depanmu secantik bunga sakura!',s:'Trust the process!'},
+    {e:'📱',t:'Bakal dapet chat dari orang spesial!',s:'Terus cek HP dengan penuh harapan!'},
+    {e:'🍰',t:'Hari ini cocok buat makan kue!',s:'Diet? Besok aja!'},
+];
+
+// 2. Spin Wheel
+const wheelItems=[
+    {l:'10 Poin',c:'#FF6B8A',p:10},{l:'5 Poin',c:'#FFA3B8',p:5},{l:'Cium!',c:'#FF85A1',p:0},
+    {l:'25 Poin',c:'#E84573',p:25},{l:'Dance!',c:'#FFC2D1',p:0},{l:'15 Poin',c:'#C9305E',p:15},
+    {l:'Selfie!',c:'#FFD6E0',p:0},{l:'50 Poin',c:'#FF6B8A',p:50},
+];
+const dareActions={'Cium!':'Kirim sticker cium ke orang terdekat! 😘','Dance!':'Dance 10 detik di tempat! 💃','Selfie!':'Ambil selfie puk-puk sekarang! 🤳'};
+
+// 3. Snack
+const snacks=[
+    {n:'Donat Guling',e:'🍩'},{n:'Kue Coklat',e:'🍰'},{n:'Cupcake Pink',e:'🧁'},{n:'Cookies Crispy',e:'🍪'},
+    {n:'Coklat Bar',e:'🍫'},{n:'Ice Cream',e:'🍦'},{n:'Waffle Madu',e:'🧇'},{n:'Croissant',e:'🥐'},
+    {n:'Popcorn Caramel',e:'🍿'},{n:'Bubble Tea',e:'🥤'},{n:'Mochi',e:'🍡'},{n:'Red Velvet',e:'🎂'},
+    {n:'Martabak',e:'🥞'},{n:'Seblak',e:'🌶️'},{n:'Dimsum',e:'🥟'},{n:'Kentang Goreng',e:'🍟'},
+];
+const snackEmojis=['🍩','🍰','🧁','🍪','🍫','🍦','🧇','🥐','🍿','🥤','🍡','🎂','🌶️','🥟','🍟','🍕'];
+
+// 5. Mood
+const moodBoosts={
+    senang:[{e:'🎉',t:'Bagi kebahagiaan ke orang lain ya!',s:'Happiness is contagious!'},{e:'🎨',t:'Cocok buat kreativitas, bikin karya!',s:'Go create something!'}],
+    sedih:[{e:'🤗',t:'Gapapa sedih, besok pasti lebih baik!',s:'Boleh nangis, itu wajar!'},{e:'🎵',t:'Dengerin lagu favorit, tarik napas!',s:'Music heals!'}],
+    galau:[{e:'📝',t:'Tulis apa yang kamu rasakan, pasti lega!',s:'Journaling is therapeutic!'},{e:'🚶‍♀️',t:'Jalan-jalan sebentar, clear mind!',s:'Fresh air helps!'}],
+    marah:[{e:'🧘‍♀️',t:'Tarik napas 4 detik, tahan 7, hembuskan 8!',s:'Breathing technique!'},{e:'💪',t:'Channelling ke olahraga! 20 squat!',s:'Burn that energy!'}],
+    lelah:[{e:'🛁',t:'Mandi air hangat, pakai bath bomb!',s:'Self-care dulu!'},{e:'☕',t:'Buat teh chamomile, rebahan bermakna!',s:'Rest is productive!'}],
+    bingung:[{e:'🪙',t:'Lempar koin! Saat koin di udara, hati udah pilih!',s:'Trust intuition!'},{e:'🗂️',t:'Tulis pilihan di kertas, prioritaskan!',s:'One step at a time!'}],
+    semangat:[{e:'🚀',t:'Gas! Manfaatin energi ini buat capai target!',s:'You go, girl!'},{e:'📢',t:'Spread the energy! Ajak teman semangat!',s:'Together we rise!'}],
+    lapar:[{e:'🍳',t:'Masak sesuatu yang simple tapi enak!',s:'Indomie level up?'},{e:'🛒',t:'Order makanan fave, treat yourself!',s:'You deserve it!'}],
+};
+
+// 6. Truth or Dare
+const dareData={
+    truth:['Apa rahasia kecil yang belum pernah kamu bilang ke siapa-siapa?','Siapa orang yang paling sering kamu stalk di medsos?','Kapan terakhir kali kamu nangis dan kenapa?','Apa hal paling memalukan yang pernah kamu lakukan?','Kalau bisa ganti nama, mau ganti jadi apa?','Siapa crush pertama kamu?','Apa fear terbesar kamu?','Hal apa yang bikin kamu insecure?','Apa hal paling childish yang masih kamu lakukan?','Kalau bisa baca pikiran satu orang, siapa?'],
+    dare:['Kirim voice note nyanyi ke sahabatmu!','Post story selfie tanpa filter!','Telepon orang terakhir yang chat, bilang "I love you"!','Dance random 15 detik dan rekam!','Chat mantan bilang "Kamu baik, terima kasih"!','Buat face paling jelek, foto, kirim ke grup!','Tiru gaya jalan model runway!','Bilang "Aku cantik dan bangga!" ke cermin!','Hug orang terdekat 10 detik!','Bicara pakai aksen asing 1 menit!'],
+    wouldyou:['Mau kaya tapi sendiri atau bahagia tapi pas-pasan?','Mau bisa terbang atau invisibility?','Mau ga punya HP seminggu atau ga mandi seminggu?','Mau jadi seleb tapi dihate atau anonim tapi disayang?','Mau waktu balik ke masa lalu atau lompat ke masa depan?','Mau bisa ngomong sama hewan atau baca pikiran manusia?','Mau hidup tanpa musik atau tanpa makanan enak?','Mau rambut warna-warni ganti tiap hari atau selalu satu warna?','Mau ga bisa berhenti nyanyi atau ga bisa berhenti nari?','Mau jadi pintar banget tapi cantik biasa atau sebaliknya?'],
+};
+
+// 7. Nama Superhero
+const heroPre=['Sang','Ratu','Putri','Nona','Dewi','Ksatria','Malaikat','Peri','Raja','Kapten'];
+const heroSuf=['Cantik','Berani','Bijak','Ceria','Gagah','Ajaib','Mengagumkan','Hebat','Luar Biasa','Tangguh'];
+const heroPwr=['menghancurkan ketidakadilan dengan senyum','mengubah air mata jadi bunga','terbang melintasi pelangi','membuat semua orang bahagia','menghentikan waktu dengan kedipan','menembakkan sinar cinta','menghipnotis dengan kecerdasan','berlari lebih cepat dari gossip','menyembuhkan luka hati','mengubah mimpi jadi nyata'];
+
+// 8. Fortune Cookie
+const fortunes=[
+    {e:'🥠',t:'Keberuntungan besar sedang menghampirimu! Jangan ragu ambil peluang!'},
+    {e:'🍀',t:'Kamu dikelilingi energi positif. Percaya pada dirimu!'},
+    {e:'🌙',t:'Malam ini, tulis 3 hal yang kamu syukuri. Keajaiban akan mengikuti.'},
+    {e:'🔑',t:'Pintu kesempatan akan terbuka saat kamu berhenti meragukan diri.'},
+    {e:'🌺',t:'Seseorang akan mengubah harimu menjadi luar biasa. Perhatikan tanda-tandanya!'},
+    {e:'🦋',t:'Perubahan yang kamu takutkan ternyata membawa kebaikan.'},
+    {e:'💎',t:'Hargamu tidak ditentukan orang lain. Kamu permata yang langka!'},
+    {e:'🎯',t:'Fokus pada satu hal. Hasilnya akan mengejutkan!'},
+    {e:'🧲',t:'Kamu seperti magnet kebaikan. Terus memancarkan cahaya!'},
+    {e:'🪄',t:'Sulap harimu dengan senyuman. Semua berubah dari situ!'},
+];
+
+// 9. Warna Aura
+const auraColors=[
+    {c:'🔴',n:'Merah',d:'Penuh gairah & semangat! Kamu pemimpin alami yang berani.'},
+    {c:'🟠',n:'Oranye',d:'Kreatif & energik! Kamu membawa kehangatan ke semua orang.'},
+    {c:'🟡',n:'Kuning',d:'Ceria & optimis! Kamu matahari di hari mendung siapapun.'},
+    {c:'🟢',n:'Hijau',d:'Penyembuh & penyayang! Kamu membawa kedamaian di mana-mana.'},
+    {c:'🔵',n:'Biru',d:'Tenang & bijak! Kamu tempat curhat paling nyaman.'},
+    {c:'🟣',n:'Ungu',d:'Mistik & intuitif! Kamu punya insting yang luar biasa.'},
+    {c:'🩷',n:'Pink',d:'Penuh cinta & kelembutan! Kamu membawa keindahan ke dunia.'},
+    {c:'⚪',n:'Putih',d:'Murni & bersinar! Kamu punya energi yang membersihkan.'},
+];
+
+// 10. Outfit
+const outfitTop=['👕 Blouse Floral','🧶 Crop Knit','👗 Midi Dress','🧥 Blazer Pastel','🎽 Tank Top','🦺 Cardigan','👚 Ruffle Top','🧣 Kimono'];
+const outfitBot=['👖 Skinny Jeans','👗 Skirt A-line','🩳 Short Denim','👖 Wide Pants','👗 Maxi Skirt','👖 Palazzo','🩳 Culottes','👗 Pleated Skirt'];
+const outfitShoe=['👟 Sneakers','👠 Heels','🩴 Sandal','👢 Boots','🥿 Flat','🩶 Loafers','🩴 Slip-on','👠 Wedges'];
+const outfitAcc=['👜 Tote Bag','🕶️ Kacamata','🧢 Cap','💍 Cincin','📿 Kalung','🎀 Ribbon','🎒 Backpack','🧣 Scarf'];
+
+// 11. Emoji Story
+const storyEmojis=['👸','🐉','🏰','🌸','💎','🦄','🌈','🔮','🧚','🎵','📚','🎭','🌙','⭐','🎪','🪄','🧜‍♀️','🦋','🌺','🎂','💝','🗝️','🛡️','🎠','🧸','🍎','🪞','🧣','🕊️','🫧'];
+
+// 12. Compliment
+const compliments=[
+    {e:'🌹',t:'Kamu itu seperti bunga yang mekar di musim semi — indah dan membahagiakan!'},
+    {e:'✨',t:'Cahaya di matamu bisa menerangi ruangan tergelap sekalipun!'},
+    {e:'🦋',t:'Kamu bukan sekadar cantik — kamu adalah karya seni yang hidup!'},
+    {e:'🌙',t:'Kehadiranmu itu seperti bintang — selalu bikin orang terpana!'},
+    {e:'🧁',t:'Kamu manis melebihi cupcake dengan frosting tebal!'},
+    {e:'💎',t:'Kamu itu berlian — langka, berharga, dan tak tergantikan!'},
+    {e:'🌸',t:'Senyummu itu obat paling ampuh untuk hari yang buruk!'},
+    {e:'🪄',t:'Kamu punya sihir — bikin semua orang di sekitarmu merasa spesial!'},
+    {e:'🌻',t:'Kamu bunga matahari — selalu menghadap ke hal positif!'},
+    {e:'🎀',t:'Kamu itu istimewa dari dalam ke luar, jangan pernah ragukan itu!'},
+];
+
+// 13. Dream
+const dreamData={
+    jatuh:{e:'🌊',t:'Kamu sedang merasa kehilangan kontrol. Tenang, itu tanda kamu lagi berkembang!'},
+    terbang:{e:'🦅',t:'Kamu lagi merasa bebas dan percaya diri! Teruslah melambung tinggi!'},
+    gigi:{e:'🦷',t:'Kamu khawatir soal penampilan atau image. Kamu sudah cantik apa adanya!'},
+    hujan:{e:'🌧️',t:'Emosi yang terpendam mau keluar. Biarkan, itu sehat!'},
+    laut:{e:'🌊',t:'Kedalaman perasaanmu luar biasa. Kamu orang yang penuh kasih!'},
+    api:{e:'🔥',t:'Ada kemarahan atau passion yang membakar. Channelling ke hal positif!'},
+    hutan:{e:'🌲',t:'Kamu sedang mencari jalan. Jawabannya sudah ada di dalam dirimu!'},
+    bayi:{e:'👶',t:'Ada ide atau proyek baru yang akan lahir! Siapkan diri!'},
+};
+
+// 14. Song
+const songs=[
+    {e:'🎤',t:'Flowers - Miley Cyrus',s:'Kamu kuat dan mandiri!'},
+    {e:'🎵',t:'Anti-Hero - Taylor Swift',s:'Self-awareness is your power!'},
+    {e:'🎶',t:'Levitating - Dua Lipa',s:'Energi positif meluap-luap!'},
+    {e:'🎧',t:'As It Was - Harry Styles',s:'Nikmati setiap momen!'},
+    {e:'🎼',t:'Cruel Summer - Taylor Swift',s:'Summer vibes, drama, fun!'},
+    {e:'🎹',t:'Vampire - Olivia Rodrigo',s:'Bangkit dari pengalaman!'},
+    {e:'🎸',t:'Dance The Night - Dua Lipa',s:'Party mode: ON!'},
+    {e:'🪩',t:'Unholy - Sam Smith',s:'Bold and unapologetic!'},
+    {e:'🎤',t:'Espresso - Sabrina Carpenter',s:'Energik dan menyegarkan!'},
+    {e:'🎵',t:'Greedy - Tate McRae',s:'Sassy dan percaya diri!'},
+    {e:'🎶',t:'Popular - The Weeknd',s:'Magnet perhatian!'},
+    {e:'🎧',t:'Paint The Town Red - Doja Cat',s:'Fearless queen energy!'},
+];
+
+// 15. Pet Spirit
+const petSpirits=[
+    {e:'🐱',n:'Kucing Persia',d:'Elegan, misterius, dan mandiri. Kamu queen yang ga butuh drama!'},
+    {e:'🐶',n:'Golden Retriever',d:'Setia, ceria, dan penuh cinta. Semua orang bahagia di dekatmu!'},
+    {e:'🦊',n:'Rubah Arctic',d:'Pintar, anggun, dan tahu cara mendapat yang kamu mau!'},
+    {e:'🦋',n:'Kupu-kupu Morpho',d:'Transformasi cantik, membawa perubahan ke mana-mana!'},
+    {e:'🦄',n:'Unicorn',d:'Langka dan ajaib! Kamu satu dari sejuta!'},
+    {e:'🐬',n:'Lumba-lumba',d:'Cerdas, suka bermain, dan punya jiwa sosial tinggi!'},
+    {e:'🦜',n:'Burung Cendrawasih',d:'Ekspresif dan memukau! Kamu pusat perhatian alami!'},
+    {e:'🐰',n:'Kelinci Angora',d:'Lembut, manis, dan menggemaskan! Hard to resist!'},
+];
+
+// 16. Lucky Vibes
+const luckyNums=[3,7,8,11,13,17,21,22,27,33,42,77,88,99];
+const luckyCols=[{e:'🔴',n:'Merah'},{e:'🟠',n:'Oranye'},{e:'🟡',n:'Kuning'},{e:'🟢',n:'Hijau'},{e:'🔵',n:'Biru'},{e:'🟣',n:'Ungu'},{e:'🩷',n:'Pink'},{e:'🤍',n:'Putih'},{e:'🩵',n:'Cyan'},{e:'🟤',n:'Coklat'}];
+const luckyThings=['Bunga Matahari','Batride Kupu-kupu','Gelang Friendship','Stiker Lucu','Buku Journal','Lilin Aromaterapi','Masker Wajah','Spidol Warna','Headphone','Keychain','Kamera Analog','Kotak Makan','Tumbler','Syal Cantik'];
+const luckyDays=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+
+// 17. Flower Crown
+const flowerCrowns=[
+    {e:'🌹',n:'Mahkota Mawar Merah',d:'Simbol cinta dan keberanian. Kamu ratu yang gagah berani!'},
+    {e:'🌸',n:'Mahkota Sakura',d:'Simbol keindahan yang fana. Kamu menghargai setiap momen!'},
+    {e:'🌻',n:'Mahkota Bunga Matahari',d:'Simbol kebahagiaan. Kamu pembawa cahaya!'},
+    {e:'🌺',n:'Mahkota Hibiscus',d:'Simbol keanggunan tropis. Kamu eksotis dan memukau!'},
+    {e:'💐',n:'Mahkota Mixed Bouquet',d:'Simbol keragaman. Kamu multifaset dan menarik!'},
+    {e:'🪻',n:'Mahkota Lavender',d:'Simbol ketenangan. Kamu pembawa kedamaian!'},
+    {e:'🌼',n:'Mahkota Daisy',d:'Simbol kemurnian. Kamu tulus dan menyegarkan!'},
+    {e:'🌷',n:'Mahkota Tulip',d:'Simbol elegansi. Kamu sophisticated dan classy!'},
+];
+
+// 18. Zodiac
+const zodiacData=[
+    {s:'♈',n:'Aries',d:'Energimu meledak-ledak hari ini! Ambil inisiatif dan jadi pemimpin!'},
+    {s:'♉',n:'Taurus',d:'Kestabilanmu jadi kekuatan. Nikmati hal-hal indah hidup!'},
+    {s:'♊',n:'Gemini',d:'Komunikasimu on fire! Jalin koneksi baru yang seru!'},
+    {s:'♋',n:'Cancer',d:'Intuismu akurat banget. Percaya perasaanmu!'},
+    {s:'♌',n:'Leo',d:'Bintangmu bersinar terang! Jadi pusat perhatian dengan bangga!'},
+    {s:'♍',n:'Virgo',d:'Detail kamu luar biasa. Perhatian ke hal kecil bikin hasil besar!'},
+    {s:'♎',n:'Libra',d:'Keseimbangan adalah kunci. Keputusanmu hari ini tepat!'},
+    {s:'♏',n:'Scorpio',d:'Intensitasmu jadi senjata. Transformasi besar datang!'},
+    {s:'♐',n:'Sagittarius',d:'Petualangan memanggil! Coba hal baru yang seru!'},
+    {s:'♑',n:'Capricorn',d:'Disiplinmu membuahkan hasil. Sukses sudah dekat!'},
+    {s:'♒',n:'Aquarius',d:'Ide-ide cemerlangmu akan mengubah segalanya!'},
+    {s:'♓',n:'Pisces',d:'Kreativitasmu mengalir deras. Ekspresikan diri!'},
+];
+
+
+// ========== BUILD GAMES ==========
+
+const games=[
+    {id:'mirror',icon:'c1',fa:'fa-wand-magic-sparkles',title:'Magic Mirror',desc:'Cermin ajaib meramal harimu!',type:'mirror'},
+    {id:'wheel',icon:'c2',fa:'fa-circle-notch',title:'Spin the Wheel',desc:'Putar roda dapat kejutan!',type:'wheel'},
+    {id:'snack',icon:'c3',fa:'fa-cookie-bite',title:'Snack Generator',desc:'Bingung ngemil apa?',type:'snack'},
+    {id:'love',icon:'c4',fa:'fa-heart-pulse',title:'Love Calculator',desc:'Hitung kecocokan cinta!',type:'love'},
+    {id:'mood',icon:'c5',fa:'fa-face-smile-beam',title:'Mood Booster',desc:'Mood kamu gimana nih?',type:'mood'},
+    {id:'dare',icon:'c6',fa:'fa-bolt-lightning',title:'Truth or Dare',desc:'Berani tantangan?',type:'dare'},
+    {id:'hero',icon:'c7',fa:'fa-mask',title:'Nama Superhero',desc:'Nama hero-mu apa?',type:'hero'},
+    {id:'cookie',icon:'c8',fa:'fa-cookie',title:'Fortune Cookie',desc:'Buka kue keberuntungan!',type:'cookie'},
+    {id:'aura',icon:'c9',fa:'fa-sun',title:'Warna Aura',desc:'Aura kamu warna apa?',type:'aura'},
+    {id:'outfit',icon:'c10',fa:'fa-shirt',title:'Outfit Generator',desc:'Ootd random buat hari ini!',type:'outfit'},
+    {id:'emoji',icon:'c11',fa:'fa-face-grin-stars',title:'Emoji Story',desc:'Cerita dari emoji random!',type:'emoji'},
+    {id:'compliment',icon:'c12',fa:'fa-hand-holding-heart',title:'Compliment Generator',desc:'Pujian manis buat kamu!',type:'compliment'},
+    {id:'dream',icon:'c13',fa:'fa-moon',title:'Dream Interpreter',desc:'Arti mimpimu apa?',type:'dream'},
+    {id:'song',icon:'c14',fa:'fa-music',title:'Song of the Day',desc:'Lagu buat harimu!',type:'song'},
+    {id:'pet',icon:'c15',fa:'fa-paw',title:'Pet Spirit',desc:'Hewan spirit kamu?',type:'pet'},
+    {id:'lucky',icon:'c16',fa:'fa-clover',title:'Lucky Vibes',desc:'Angka & warna keberuntungan!',type:'lucky'},
+    {id:'flower',icon:'c17',fa:'fa-crown',title:'Flower Crown',desc:'Mahkota bunga kamu?',type:'flower'},
+    {id:'zodiac',icon:'c18',fa:'fa-star-half-stroke',title:'Zodiac Vibe',desc:'Ramalan zodiac hari ini!',type:'zodiac'},
+];
+
+const grid=document.getElementById('gamesGrid');
+
+games.forEach(g=>{
+    const card=document.createElement('div');card.className='game-card';
+    let body='';
+
+    switch(g.type){
+        case 'mirror':
+            body=`<button class="btn-pink" onclick="gameMirror()"><i class="fa-solid fa-wand-sparkles"></i> Tanya Cermin</button><div class="result-box" id="res_mirror"><div class="result-text" style="color:var(--text-light)">Klik tombol buat tanya cermin!</div></div>`;
+            break;
+        case 'wheel':
+            body=`<div class="wheel-container"><div class="wheel-pointer">🔻</div><canvas class="wheel-canvas" id="wc_${g.id}" width="400" height="400"></canvas></div><div style="text-align:center"><button class="btn-pink" id="spinBtn" onclick="gameWheel()"><i class="fa-solid fa-rotate"></i> Putar!</button></div><div class="wheel-result" id="wr_${g.id}"></div>`;
+            break;
+        case 'snack':
+            body=`<div class="snack-visual"><div class="snack-slot" id="ss1">❓</div><div class="snack-slot" id="ss2">❓</div><div class="snack-slot" id="ss3">❓</div></div><button class="btn-pink" onclick="gameSnack()"><i class="fa-solid fa-shuffle"></i> Generate Snack!</button><div class="result-box" id="res_snack"><div class="result-text" style="color:var(--text-light)">Mau ngemil apa yaa?</div></div>`;
+            break;
+        case 'love':
+            body=`<div class="love-inputs"><input type="text" id="n1" placeholder="Nama kamu" maxlength="20"><span class="love-heart"><i class="fa-solid fa-heart"></i></span><input type="text" id="n2" placeholder="Nama dia" maxlength="20"></div><button class="btn-pink" onclick="gameLove()"><i class="fa-solid fa-fire"></i> Cek Kecocokan!</button><div class="love-meter"><div class="love-meter-fill" id="lf"></div></div><div class="result-box" id="res_love"><div class="result-text" style="color:var(--text-light)">Siapa jodohmu?</div></div>`;
+            break;
+        case 'mood':
+            body=`<div class="emoji-grid" id="moodGrid">${['😊 Senang','😢 Sedih','😵‍💫 Galau','😤 Marah','😴 Lelah','🤔 Bingung','🔥 Semangat','🍔 Lapar','😎 Chill','🥰 Insecure'].map((m,i)=>{const[em,lb]=m.split(' ');return`<div class="emoji-btn" onclick="selMood(this,'${lb.toLowerCase()}')" data-m="${lb.toLowerCase()}">${em}<div style="font-size:9px;font-weight:600;color:var(--text-light);margin-top:2px">${lb}</div></div>`;}).join('')}</div><button class="btn-pink" onclick="gameMood()"><i class="fa-solid fa-bolt"></i> Boost Mood!</button><div class="result-box" id="res_mood"><div class="result-text" style="color:var(--text-light)">Pilih mood dulu yaa!</div></div>`;
+            break;
+        case 'dare':
+            body=`<div class="pill-row" id="dareCats"><button class="pill-btn active" onclick="selDare(this,'truth')">Truth</button><button class="pill-btn" onclick="selDare(this,'dare')">Dare</button><button class="pill-btn" onclick="selDare(this,'wouldyou')">Would You</button></div><button class="btn-pink" onclick="gameDare()"><i class="fa-solid fa-dice"></i> Acak!</button><div class="result-box" id="res_dare"><div class="result-text" style="color:var(--text-light)">Berani coba?</div></div>`;
+            break;
+        case 'hero':
+            body=`<input class="mini-input" id="heroName" placeholder="Masukkan nama asli kamu..." maxlength="25"><button class="btn-pink" onclick="gameHero()"><i class="fa-solid fa-bolt"></i> Transform!</button><div class="result-box" id="res_hero"><div class="result-text" style="color:var(--text-light)">Siapa hero-mu?</div></div>`;
+            break;
+        case 'cookie':
+            body=`<button class="btn-pink" onclick="gameCookie()"><i class="fa-solid fa-cookie"></i> Buka Cookie!</button><div class="result-box" id="res_cookie"><div class="result-text" style="color:var(--text-light)">Pecahkan kue keberuntungan!</div></div>`;
+            break;
+        case 'aura':
+            body=`<button class="btn-pink" onclick="gameAura()"><i class="fa-solid fa-eye"></i> Baca Aura</button><div class="result-box" id="res_aura"><div class="result-text" style="color:var(--text-light)">Aura kamu warna apa?</div></div>`;
+            break;
+        case 'outfit':
+            body=`<button class="btn-pink" onclick="gameOutfit()"><i class="fa-solid fa-shirt"></i> Generate OOTD!</button><div class="outfit-row" id="outfitRow"><div class="outfit-item">👗</div><div class="outfit-item">👖</div><div class="outfit-item">👟</div><div class="outfit-item">👜</div></div><div class="result-box" id="res_outfit"><div class="result-text" style="color:var(--text-light)">OOTD hari ini?</div></div>`;
+            break;
+        case 'emoji':
+            body=`<button class="btn-pink" onclick="gameEmoji()"><i class="fa-solid fa-dice"></i> Roll Emoji!</button><div class="result-box" id="res_emoji"><div class="result-text" style="color:var(--text-light)">Cerita apaan nih?</div></div>`;
+            break;
+        case 'compliment':
+            body=`<button class="btn-pink" onclick="gameCompliment()"><i class="fa-solid fa-hand-holding-heart"></i> Dapat Pujian!</button><div class="result-box" id="res_compliment"><div class="result-text" style="color:var(--text-light)">Kamu layak dipuji!</div></div>`;
+            break;
+        case 'dream':
+            body=`<div class="pill-row" id="dreamCats">${Object.keys(dreamData).map(k=>`<button class="pill-btn" onclick="selDream(this,'${k}')">${dreamData[k].e} ${k.charAt(0).toUpperCase()+k.slice(1)}</button>`).join('')}</div><button class="btn-pink" onclick="gameDream()"><i class="fa-solid fa-moon"></i> Tafsirkan!</button><div class="result-box" id="res_dream"><div class="result-text" style="color:var(--text-light)">Mimpi apa semalam?</div></div>`;
+            break;
+        case 'song':
+            body=`<button class="btn-pink" onclick="gameSong()"><i class="fa-solid fa-headphones"></i> Lagu Apa Hari Ini?</button><div class="result-box" id="res_song"><div class="result-text" style="color:var(--text-light)">Putar lagunya!</div></div>`;
+            break;
+        case 'pet':
+            body=`<button class="btn-pink" onclick="gamePet()"><i class="fa-solid fa-paw"></i> Cari Spirit Pet!</button><div class="result-box" id="res_pet"><div class="result-text" style="color:var(--text-light)">Hewan spirit kamu?</div></div>`;
+            break;
+        case 'lucky':
+            body=`<button class="btn-pink" onclick="gameLucky()"><i class="fa-solid fa-clover"></i> Cek Keberuntungan!</button><div class="result-box" id="res_lucky"><div class="result-text" style="color:var(--text-light)">Angka & warna hoki?</div></div>`;
+            break;
+        case 'flower':
+            body=`<button class="btn-pink" onclick="gameFlower()"><i class="fa-solid fa-crown"></i> Dapat Mahkota!</button><div class="result-box" id="res_flower"><div class="result-text" style="color:var(--text-light)">Mahkota bunga mu?</div></div>`;
+            break;
+        case 'zodiac':
+            body=`<select class="mini-input" id="zodiacPick" style="cursor:pointer">${zodiacData.map(z=>`<option value="${z.n}">${z.s} ${z.n}</option>`).join('')}</select><button class="btn-pink" onclick="gameZodiac()"><i class="fa-solid fa-star-half-stroke"></i> Baca Ramalan!</button><div class="result-box" id="res_zodiac"><div class="result-text" style="color:var(--text-light)">Pilih zodiac dulu!</div></div>`;
+            break;
+    }
+
+    card.innerHTML=`<div class="game-card-header"><div class="game-icon ${g.icon}"><i class="fa-solid ${g.fa}"></i></div><div><h3>${g.title}</h3><p>${g.desc}</p></div></div><div class="game-card-body">${body}</div>`;
+    grid.appendChild(card);
+});
+
+// Init wheel
+setTimeout(()=>drawWheel(0),100);
+
+// ========== GAME FUNCTIONS ==========
+
+// 1. Magic Mirror
+function gameMirror(){
+    const d=pick(mirrorData);
+    resultHTML('res_mirror',d.e,d.t,d.s);
+    addScore(5);launchConfetti();
+}
+
+// 2. Spin Wheel
+function drawWheel(ang){
+    const cv=document.getElementById('wc_wheel');if(!cv)return;
+    const ctx=cv.getContext('2d'),cx=cv.width/2,cy=cv.height/2,r=cx-8,n=wheelItems.length,sl=2*Math.PI/n;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(let i=0;i<n;i++){
+        const sa=ang+i*sl,ea=sa+sl;
+        ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,sa,ea);ctx.closePath();
+        ctx.fillStyle=wheelItems[i].c;ctx.fill();
+        ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=2;ctx.stroke();
+        ctx.save();ctx.translate(cx,cy);ctx.rotate(sa+sl/2);ctx.textAlign='right';
+        ctx.fillStyle='#fff';ctx.font='bold 18px Quicksand,sans-serif';
+        ctx.shadowColor='rgba(0,0,0,.3)';ctx.shadowBlur=3;
+        ctx.fillText(wheelItems[i].l,r-14,5);ctx.restore();
+    }
+    ctx.beginPath();ctx.arc(cx,cy,18,0,2*Math.PI);ctx.fillStyle='#fff';ctx.fill();
+    ctx.strokeStyle='#FF6B8A';ctx.lineWidth=3;ctx.stroke();
+    ctx.font='16px serif';ctx.textAlign='center';ctx.fillStyle='#FF6B8A';ctx.fillText('🎀',cx,cy+5);
+}
+
+function gameWheel(){
+    if(isSpinning)return;isSpinning=true;
+    document.getElementById('spinBtn').disabled=true;
+    document.getElementById('wr_wheel').textContent='Berputar...';
+    const n=wheelItems.length,sl=2*Math.PI/n;
+    const extra=(5+Math.random()*5)*2*Math.PI,target=wheelAngle+extra;
+    const dur=3500,st=Date.now(),sa=wheelAngle;
+    function anim(){
+        const el=Date.now()-st,pr=Math.min(el/dur,1),ea=1-Math.pow(1-pr,3);
+        const ca=sa+(target-sa)*ea;drawWheel(ca);
+        if(pr<1){requestAnimationFrame(anim);}
+        else{wheelAngle=ca%(2*Math.PI);isSpinning=false;document.getElementById('spinBtn').disabled=false;
+            const pa=(-Math.PI/2-wheelAngle%(2*Math.PI)+4*Math.PI)%(2*Math.PI);
+            const idx=Math.floor(pa/sl)%n;const item=wheelItems[idx];
+            document.getElementById('wr_wheel').textContent=`Kamu dapat: ${item.l}!`;
+            if(item.p>0){addScore(item.p);}else{showToast('🎀',dareActions[item.l]||'Lakukan tantangannya!');addScore(3);}
+            launchConfetti();
+        }
+    }
+    anim();
+}
+
+// 3. Snack
+function gameSnack(){
+    const s1=document.getElementById('ss1'),s2=document.getElementById('ss2'),s3=document.getElementById('ss3');
+    let cnt=0;const mx=12;
+    const iv=setInterval(()=>{
+        s1.textContent=pick(snackEmojis);s2.textContent=pick(snackEmojis);s3.textContent=pick(snackEmojis);cnt++;
+        if(cnt>=mx){clearInterval(iv);const sn=pick(snacks);
+            s1.textContent=sn.e;s2.textContent='➡️';s3.textContent='😋';
+            resultHTML('res_snack',sn.e,`Snack kamu: ${sn.n}!`,'Yuk, langsung cari sekarang!');
+            addScore(5);launchConfetti();}
+    },90);
+}
+
+// 4. Love Calculator
+function gameLove(){
+    const a=document.getElementById('n1').value.trim(),b=document.getElementById('n2').value.trim();
+    if(!a||!b){showToast('💕','Isi kedua nama dulu!');return;}
+    let h=0;const c=(a+b).toLowerCase();for(let i=0;i<c.length;i++)h=((h<<5)-h+c.charCodeAt(i))|0;
+    const pct=40+Math.abs(h%61);
+    const f=document.getElementById('lf');f.style.width='0%';
+    setTimeout(()=>{f.style.width=pct+'%';f.textContent=pct+'%';},100);
+    let v='',em='';
+    if(pct>=80){v='Jodoh banget! Aura cinta kalian kuat sekali!';em='🔥💕';}
+    else if(pct>=60){v='Potensi besar! Terus dilanjutkan ya!';em='💖✨';}
+    else{v='Masih bisa dikembangkan, terus berusaha!';em='🌸💗';}
+    resultHTML('res_love',em,v,`${a} & ${b} = ${pct}% cocok!`);
+    addScore(8);launchConfetti();
+}
+
+// 5. Mood
+let selMoodVal='';
+function selMood(el,v){document.querySelectorAll('#moodGrid .emoji-btn').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');selMoodVal=v;}
+function gameMood(){
+    if(!selMoodVal){showToast('😊','Pilih mood dulu!');return;}
+    const d=pick(moodBoosts[selMoodVal]);
+    resultHTML('res_mood',d.e,d.t,d.s);
+    addScore(5);launchConfetti();
+}
+
+// 6. Dare
+let selDareCat='truth';
+function selDare(el,cat){document.querySelectorAll('#dareCats .pill-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');selDareCat=cat;}
+function gameDare(){
+    const d=pick(dareData[selDareCat]);
+    const ce={truth:'🤔',dare:'🔥',wouldyou:'💭'};const cl={truth:'Truth',dare:'Dare',wouldyou:'Would You'};
+    resultHTML('res_dare',ce[selDareCat],d,`${cl[selDareCat]} — Berani jujur?`);
+    addScore(10);launchConfetti();
+}
+
+// 7. Hero
+function gameHero(){
+    const name=document.getElementById('heroName').value.trim()||'Kamu';
+    const pre=pick(heroPre),suf=pick(heroSuf),pwr=pick(heroPwr);
+    resultHTML('res_hero','🦸‍♀️',`${pre} ${suf}!`,`${name} punya kekuatan: ${pwr}!`);
+    addScore(8);launchConfetti();
+}
+
+// 8. Cookie
+function gameCookie(){
+    const d=pick(fortunes);
+    resultHTML('res_cookie',d.e,d.t);
+    addScore(5);launchConfetti();
+}
+
+// 9. Aura
+function gameAura(){
+    const d=pick(auraColors);
+    resultHTML('res_aura',d.c,`Aura kamu: ${d.n}!`,d.d);
+    addScore(6);launchConfetti();
+}
+
+// 10. Outfit
+function gameOutfit(){
+    const items=[pick(outfitTop),pick(outfitBot),pick(outfitShoe),pick(outfitAcc)];
+    const row=document.getElementById('outfitRow');
+    const slots=row.querySelectorAll('.outfit-item');
+    items.forEach((it,i)=>{slots[i].textContent=it.split(' ')[0];slots[i].style.animation='popIn .3s ease-out';});
+    resultHTML('res_outfit','👗','OOTD kamu hari ini:',items.join(' + '));
+    addScore(5);launchConfetti();
+}
+
+// 11. Emoji
+function gameEmoji(){
+    const emojis=[];for(let i=0;i<5;i++)emojis.push(pick(storyEmojis));
+    const stories=[
+        `Suatu hari ${emojis[0]} menemukan ${emojis[1]} di dekat ${emojis[2]}. Bersama ${emojis[3]}, mereka mencari ${emojis[4]}!`,
+        `${emojis[0]} bermimpi tentang ${emojis[1]} yang membawa ${emojis[2]}. Saat bangun, ${emojis[3]} ada di samping ${emojis[4]}!`,
+        `Di negeri ${emojis[2]}, ${emojis[0]} bertemu ${emojis[1]}. Mereka berpetualang mencari ${emojis[3]} dan menemukan ${emojis[4]}!`,
+    ];
+    resultHTML('res_emoji','📖',emojis.join(' '),pick(stories));
+    addScore(6);launchConfetti();
+}
+
+// 12. Compliment
+function gameCompliment(){
+    const d=pick(compliments);
+    resultHTML('res_compliment',d.e,d.t);
+    addScore(5);launchConfetti();
+}
+
+// 13. Dream
+let selDreamKey='';
+function selDream(el,k){document.querySelectorAll('#dreamCats .pill-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');selDreamKey=k;}
+function gameDream(){
+    if(!selDreamKey){showToast('🌙','Pilih mimpi dulu!');return;}
+    const d=dreamData[selDreamKey];
+    resultHTML('res_dream',d.e,d.t);
+    addScore(6);launchConfetti();
+}
+
+// 14. Song
+function gameSong(){
+    const d=pick(songs);
+    resultHTML('res_song',d.e,d.t,d.s);
+    addScore(5);launchConfetti();
+}
+
+// 15. Pet
+function gamePet(){
+    const d=pick(petSpirits);
+    resultHTML('res_pet',d.e,`Spirit Pet: ${d.n}!`,d.d);
+    addScore(7);launchConfetti();
+}
+
+// 16. Lucky
+function gameLucky(){
+    const num=pick(luckyNums),col=pick(luckyCols),thing=pick(luckyThings),day=pick(luckyDays);
+    resultHTML('res_lucky','🍀',`Angka Hoki: ${num} ${col.e} Warna: ${col.n}`,`Hari bagus: ${day} | Barang lucky: ${thing}`);
+    addScore(5);launchConfetti();
+}
+
+// 17. Flower
+function gameFlower(){
+    const d=pick(flowerCrowns);
+    resultHTML('res_flower',d.e,`${d.n}!`,d.d);
+    addScore(7);launchConfetti();
+}
+
+// 18. Zodiac
+function gameZodiac(){
+    const pick2=document.getElementById('zodiacPick').value;
+    const z=zodiacData.find(z=>z.n===pick2);
+    if(z){resultHTML('res_zodiac',z.s,`${z.n}: ${z.d}`);addScore(6);launchConfetti();}
+}
+
+// ========== INIT TOAST ==========
+setTimeout(()=>showToast('🎀','Selamat datang di Pinky Playland, Cantik!'),700);
+</script>
+</body>
+</html>
